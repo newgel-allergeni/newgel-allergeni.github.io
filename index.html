@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1B5E7D" />
+<title>Ingredienti e allergeni · New Gel</title>
+<style>
+	@font-face { font-family: 'Urbanist'; src: url('font/urbanist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+	:root {
+		--petrolio: #1B5E7D; --notte: #06141F; --cella: #0E2A3F; --brina: #E0F0F0; --linea: #D3E2E8;
+		--rosso: #C01020; --rosso-fondo: #FCEBEC; --ambra: #8A5A00; --ambra-fondo: #FFF3D6; --verde: #1E6B3A; --verde-fondo: #E4F4E9;
+		--testo2: #46606F;
+	}
+	* { box-sizing: border-box; }
+	html { -webkit-text-size-adjust: 100%; }
+	body { margin: 0; font-family: 'Urbanist', system-ui, sans-serif; font-size: 17px; line-height: 1.45; color: var(--notte); background: #F4F8F9; }
+	.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+	header { background: var(--petrolio); color: #fff; padding: 20px 0 26px; }
+	header .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+	.logo { background: #fff; border-radius: 14px; padding: 6px 12px; display: inline-flex; }
+	.logo img { height: 40px; width: auto; display: block; }
+	header h1 { margin: 6px 0 0; font-size: 1.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+	header p { margin: 0; opacity: .9; }
+
+	.esempio { background: #F5B942; color: var(--notte); text-align: center; font-weight: 700; font-size: .85rem; padding: 6px 12px; }
+
+	section.filtri { background: #fff; border-bottom: 1px solid var(--linea); padding: 18px 0 14px; }
+	h2 { font-size: 1.05rem; margin: 0 0 10px; font-weight: 800; }
+	h2 small { font-weight: 500; color: var(--testo2); font-size: .9rem; }
+	.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+	.chip { font: inherit; font-size: .95rem; font-weight: 600; border: 1.5px solid var(--linea); background: #fff; color: var(--cella);
+		border-radius: 999px; padding: 8px 14px; min-height: 42px; cursor: pointer; }
+	.chip[aria-pressed="true"].evita { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+	.chip[aria-pressed="true"].cerca { background: var(--petrolio); border-color: var(--petrolio); color: #fff; }
+	.chip.altri { border-style: dashed; color: var(--testo2); }
+	.chip:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #F5B942; outline-offset: 2px; }
+	.opzioni { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+	label.tracce { display: flex; align-items: center; gap: 8px; font-size: .95rem; color: var(--testo2); }
+	label.tracce input { width: 20px; height: 20px; accent-color: var(--rosso); }
+	button.azzera { font: inherit; font-size: .9rem; background: none; border: 0; color: var(--petrolio); text-decoration: underline; cursor: pointer; padding: 6px 0; }
+	.cerca-testo { width: 100%; font: inherit; padding: 11px 14px; border: 1.5px solid var(--linea); border-radius: 12px; margin-bottom: 14px; background: #fff; }
+
+	main { padding: 18px 0 8px; }
+	.riepilogo { font-weight: 700; margin: 0 0 12px; }
+	.riepilogo.ok { color: var(--verde); }
+	.gruppo { margin: 18px 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--testo2); font-weight: 700; }
+
+	details.prod { background: #fff; border: 1px solid var(--linea); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+	details.prod summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
+	details.prod summary::-webkit-details-marker { display: none; }
+	.nome { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+	.freccia { color: var(--testo2); transition: transform .2s; font-size: 1.1rem; }
+	details.prod[open] > summary .freccia { transform: rotate(180deg); }
+	.etichette { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+	.et { font-size: .8rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+	.et.a { background: var(--rosso-fondo); color: var(--rosso); }
+	.et.t { background: var(--ambra-fondo); color: var(--ambra); }
+	.et.k { background: var(--verde-fondo); color: var(--verde); }
+	.et.x { background: var(--rosso); color: #fff; }
+	.corpo { padding: 0 16px 16px; border-top: 1px dashed var(--linea); }
+	.corpo h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--testo2); margin: 14px 0 4px; }
+	.corpo p { margin: 0; }
+	.pdf { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--petrolio); }
+	.nopdf { margin-top: 14px; font-size: .9rem; color: var(--testo2); }
+
+	details.evitare, details.daverif { margin-top: 22px; }
+	details.daverif > summary { cursor: pointer; font-weight: 700; color: #8A5A00; padding: 10px 0; }
+	.nota-verif { font-size: .9rem; color: var(--testo2); margin: 0 0 12px; }
+	details.cat { border-bottom: 1px solid var(--linea); }
+	details.cat > summary { list-style: none; cursor: pointer; padding: 14px 2px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+	details.cat > summary::-webkit-details-marker { display: none; }
+	details.cat > summary small { color: var(--testo2); font-weight: 600; }
+	details.cat[open] > summary { color: var(--petrolio); }
+	details.cat > .dentro-cat { padding-bottom: 8px; }
+	.nome small { display: block; font-weight: 500; font-size: .78rem; color: var(--testo2); }
+	details.evitare > summary { cursor: pointer; font-weight: 700; color: var(--rosso); padding: 10px 0; }
+	details.evitare details.prod { opacity: .85; }
+
+	.vuoto { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 18px; color: var(--testo2); }
+
+	footer { padding: 18px 0 40px; font-size: .9rem; color: var(--testo2); }
+	footer .avviso { background: #fff; border-left: 4px solid var(--rosso); border-radius: 8px; padding: 12px 14px; color: var(--notte); margin-bottom: 14px; }
+	footer a { color: var(--petrolio); }
+	[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+	<div class="wrap">
+		<span class="logo"><img src="img/logo.png" alt="New Gel" width="49" height="40" /></span>
+		<h1>Ingredienti e allergeni</h1>
+		<p id="sottotitolo">I prodotti New Gel serviti in questo locale.</p>
+	</div>
+</header>
+<div class="esempio" id="esempio" hidden>Pagina di prova: prodotti e ingredienti sono [ESEMPIO]</div>
+
+<section class="filtri" aria-label="Filtri">
+	<div class="wrap">
+		<h2>Cosa devi evitare? <small>tocca uno o più</small></h2>
+		<div class="chips" id="evita"></div>
+		<h2>Cerchi qualcosa in particolare?</h2>
+		<div class="chips" id="cerca"></div>
+		<input class="cerca-testo" id="testo" type="search" placeholder="Cerca un prodotto o un codice, es. cornetto" aria-label="Cerca un prodotto" />
+		<div class="opzioni">
+			<label class="tracce"><input type="checkbox" id="tracce" checked /> Escludi anche «può contenere tracce»</label>
+			<button class="azzera" id="azzera" type="button" hidden>Togli tutti i filtri</button>
+		</div>
+	</div>
+</section>
+
+<main class="wrap" id="lista" aria-live="polite"></main>
+
+<footer class="wrap">
+	<div class="avviso">Le informazioni vengono dalle schede tecniche dei produttori. Se hai un'allergia grave, chiedi sempre conferma al personale prima di ordinare.</div>
+	<p id="agg"></p>
+	<p>New Gel Srl · Via Emilia 8, Siziano (PV) · <a href="tel:+390382610992">0382 610992</a> · <a href="mailto:info@newgelsrl.it">info@newgelsrl.it</a></p>
+</footer>
+
+<script>
+(function () {
+	'use strict';
+	// I 14 allergeni del Reg. UE 1169/2011: i primi 6 sono i più cercati.
+	var ALLERGENI = [
+		['latte', 'Latte e lattosio'], ['glutine', 'Glutine'], ['uova', 'Uova'], ['frutta_guscio', 'Frutta a guscio'],
+		['arachidi', 'Arachidi'], ['soia', 'Soia'],
+		['sesamo', 'Sesamo'], ['pesce', 'Pesce'], ['crostacei', 'Crostacei'], ['molluschi', 'Molluschi'],
+		['sedano', 'Sedano'], ['senape', 'Senape'], ['solfiti', 'Solfiti'], ['lupini', 'Lupini']
+	];
+	var PRINCIPALI = 6;
+	var CERCHI = [
+		['vegano', 'Vegano'], ['senza_glutine', 'Senza glutine'], ['senza_lattosio', 'Senza lattosio'],
+		['cioccolato', 'Con cioccolato'], ['lievito_madre', 'Con lievito madre'], ['burro', 'Al burro']
+	];
+	var NOMI = {}; ALLERGENI.concat(CERCHI).forEach(function (a) { NOMI[a[0]] = a[1]; });
+
+	var stato = { evita: [], cerca: [], tracce: true, testo: '', altri: false };
+	var dati = null;
+	var $ = function (id) { return document.getElementById(id); };
+	function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+	function chip(classe, k, testo, premuto) {
+		return '<button type="button" class="chip ' + classe + '" data-k="' + k + '" aria-pressed="' + premuto + '">' + esc(testo) + '</button>';
+	}
+	function disegnaChip() {
+		var vis = stato.altri ? ALLERGENI : ALLERGENI.slice(0, PRINCIPALI);
+		// un allergene «altro» già scelto resta visibile anche a lista chiusa
+		ALLERGENI.slice(PRINCIPALI).forEach(function (a) { if (!stato.altri && stato.evita.indexOf(a[0]) >= 0) vis = vis.concat([a]); });
+		$('evita').innerHTML = vis.map(function (a) { return chip('evita', a[0], a[1], stato.evita.indexOf(a[0]) >= 0); }).join('') +
+			chip('altri', '_altri', stato.altri ? 'Meno allergeni' : 'Altri allergeni', false);
+		$('cerca').innerHTML = CERCHI.map(function (a) { return chip('cerca', a[0], a[1], stato.cerca.indexOf(a[0]) >= 0); }).join('');
+		$('azzera').hidden = !(stato.evita.length || stato.cerca.length || stato.testo);
+	}
+
+	function scheda(p, motivo) {
+		var et = '';
+		var noti = Array.isArray(p.allergeni);
+		if (motivo) et += motivo.map(function (m) { return '<span class="et x">' + esc(m) + '</span>'; }).join('');
+		else if (!noti) et += '<span class="et t">' + (p.scheda ? 'Allergeni nella scheda PDF' : 'Dati in aggiornamento') + '</span>';
+		else et += p.allergeni.map(function (a) { return '<span class="et a">' + esc(NOMI[a] || a) + '</span>'; }).join('');
+		if (!motivo && noti && !p.allergeni.length) et += '<span class="et k">Nessun allergene</span>';
+		var corpo = !noti ? '<p>Ingredienti, allergeni e tracce sono indicati nella scheda tecnica del produttore. In caso di dubbio chiedi al personale.</p>' +
+			(p.scheda ? '<a class="pdf" href="' + esc(p.scheda) + '" target="_blank" rel="noopener">Apri la scheda tecnica (PDF)</a>' : '') :
+			'<h3>Ingredienti</h3><p>' + esc(p.ingredienti || 'In aggiornamento.') + '</p>' +
+			'<h3>Allergeni</h3><p>' + (!noti ? 'In aggiornamento: chiedi al personale.' : p.allergeni.length ? esc(p.allergeni.map(function (a) { return NOMI[a] || a; }).join(', ')) : 'Nessuno dei 14 allergeni di legge.') + '</p>' +
+			(p.tracce && p.tracce.length ? '<h3>Può contenere tracce di</h3><p>' + esc(p.tracce.map(function (a) { return NOMI[a] || a; }).join(', ')) + '</p>' : '') +
+			(p.scheda ? '<a class="pdf" href="' + esc(p.scheda) + '" target="_blank" rel="noopener">Scheda tecnica completa (PDF)</a>' : '<p class="nopdf">Scheda tecnica completa: in arrivo.</p>');
+		return '<details class="prod"><summary><span class="nome">' + esc(p.nome) + (p.codice ? '<small>Cod. ' + esc(p.codice) + '</small>' : '') + '</span><span class="freccia" aria-hidden="true">▾</span>' +
+			'<span class="etichette">' + et + '</span></summary><div class="corpo">' + corpo + '</div></details>';
+	}
+
+	function disegnaLista() {
+		var testo = stato.testo.trim().toLowerCase();
+		var ok = [], no = [], dv = [];
+		var filtri = stato.evita.length > 0;
+		dati.prodotti.forEach(function (p) {
+			if (testo && p.nome.toLowerCase().indexOf(testo) < 0 && String(p.codice || '').toLowerCase().indexOf(testo) < 0) return;
+			if (stato.cerca.some(function (t) { return (p.tag || []).indexOf(t) < 0; })) return;
+			if (filtri && !Array.isArray(p.allergeni)) return dv.push(p); // non ancora controllato qui: mai «adatto»
+			var motivo = [];
+			stato.evita.forEach(function (a) {
+				if (p.allergeni.indexOf(a) >= 0) motivo.push('Contiene ' + NOMI[a].toLowerCase());
+				else if (stato.tracce && (p.tracce || []).indexOf(a) >= 0) motivo.push('Tracce di ' + NOMI[a].toLowerCase());
+			});
+			(motivo.length ? no : ok).push({ p: p, motivo: motivo });
+		});
+		var h = '';
+		if (filtri) h += '<p class="riepilogo ok">' + (ok.length === 1 ? '1 prodotto adatto a te' : ok.length + ' prodotti adatti a te') + '</p>';
+		else h += '<p class="riepilogo">' + ok.length + (ok.length === 1 ? ' prodotto' : ' prodotti') + ' · tocca un prodotto per i dettagli</p>';
+		if (!ok.length) h += '<div class="vuoto">' + (filtri && dv.length ? 'Tra i prodotti già controllati qui nessuno è adatto. Guarda «Da controllare sulla scheda» qui sotto, o chiedi al personale.' : 'Nessun prodotto corrisponde. Prova a togliere qualche filtro, o chiedi al personale.') + '</div>';
+		var gruppi = [], perCat = {};
+		ok.forEach(function (x) { var c = x.p.categoria || 'Altri prodotti'; if (!perCat[c]) { perCat[c] = []; gruppi.push(c); } perCat[c].push(x); });
+		var chiuse = !testo && !filtri && !stato.cerca.length && ok.length > 30; // elenco lungo: categorie da aprire
+		gruppi.forEach(function (c) {
+			var dentro = perCat[c].map(function (x) { return scheda(x.p); }).join('');
+			h += chiuse ? '<details class="cat"><summary>' + esc(c) + ' <small>' + perCat[c].length + ' ▾</small></summary><div class="dentro-cat">' + dentro + '</div></details>'
+				: '<div class="gruppo">' + esc(c) + '</div>' + dentro;
+		});
+		if (dv.length) h += '<details class="daverif"><summary>Da controllare sulla scheda (' + dv.length + ')</summary>' +
+			'<p class="nota-verif">Per questi prodotti gli allergeni non sono ancora riportati in questa pagina: apri la scheda tecnica (PDF) o chiedi al personale.</p>' +
+			dv.map(function (p) { return scheda(p); }).join('') + '</details>';
+		if (no.length) h += '<details class="evitare"><summary>Da evitare (' + no.length + ')</summary>' +
+			no.map(function (x) { return scheda(x.p, x.motivo); }).join('') + '</details>';
+		$('lista').innerHTML = h;
+	}
+
+	function aggiorna() { disegnaChip(); disegnaLista(); }
+
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('.chip'); if (!b) return;
+		var k = b.dataset.k;
+		if (k === '_altri') { stato.altri = !stato.altri; return aggiorna(); }
+		var lista = b.classList.contains('evita') ? stato.evita : stato.cerca;
+		var i = lista.indexOf(k); if (i >= 0) lista.splice(i, 1); else lista.push(k);
+		aggiorna();
+	});
+	$('tracce').addEventListener('change', function (e) { stato.tracce = e.target.checked; disegnaLista(); });
+	$('testo').addEventListener('input', function (e) { stato.testo = e.target.value; aggiorna(); });
+	$('azzera').addEventListener('click', function () { stato.evita = []; stato.cerca = []; stato.testo = ''; $('testo').value = ''; aggiorna(); });
+
+	var codice = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+	// senza codice: tutti i prodotti New Gel; con codice: solo quelli di un locale
+	if (codice && !/^NG-[A-Z0-9]{4,8}$/.test(codice)) return errore('Questo QR non è valido. Chiedi al personale le informazioni sugli allergeni.');
+	fetch('dati/' + (codice || 'catalogo') + '.json', { cache: 'no-cache' })
+		.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+		.then(function (d) {
+			dati = d;
+			$('esempio').hidden = !d.esempio;
+			if (d.titolo) $('sottotitolo').textContent = d.titolo + '.';
+			if (d.aggiornato) $('agg').textContent = 'Informazioni aggiornate il ' + d.aggiornato.split('-').reverse().join('/') + '.';
+			aggiorna();
+		})
+		.catch(function () { errore('Non troviamo i prodotti di questo locale. Chiedi al personale le informazioni sugli allergeni.'); });
+
+	function errore(msg) {
+		document.querySelector('section.filtri').hidden = true;
+		$('lista').innerHTML = '<div class="vuoto">' + esc(msg) + '</div>';
+	}
+})();
+</script>
+</body>
+</html>
